@@ -1,11 +1,9 @@
 contents:
-  repositories:
-    - https://packages.wolfi.dev/os
   packages:
     - wolfi-base
 
 cmd: /bin/sh -l
-  
+
 # optional environment configuration
 environment:
-  PATH: /usr/sbin:/sbin:/usr/bin:/bin
+  PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

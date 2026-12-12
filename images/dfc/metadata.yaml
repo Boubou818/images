@@ -1,0 +1,12 @@
+name: dfc
+image: cgr.dev/chainguard/dfc
+endoflife: ""
+console_summary: ""
+short_description: 
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://github.com/chainguard-dev/dfc
+keywords: []
+tier: APPLICATION
+aliases: []
+public: true

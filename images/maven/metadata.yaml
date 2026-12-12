@@ -1,0 +1,13 @@
+name: maven
+image: cgr.dev/chainguard/maven
+endoflife: ""
+console_summary: ""
+short_description: Minimal image with the Maven build system.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://maven.apache.org/
+keywords:
+  - application
+tier: APPLICATION
+aliases:
+  - maven:latest

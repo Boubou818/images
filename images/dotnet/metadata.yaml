@@ -1,0 +1,20 @@
+name: dotnet
+image: cgr.dev/chainguard/dotnet
+endoflife: ""
+console_summary: ""
+short_description: Minimal container image for .NET and the .NET Tools.
+compatibility_notes:
+readme_file: README.md
+upstream_url: https://dot.net/core
+keywords:
+  - base
+aliases:
+  - mcr.microsoft.com/dotnet/runtime:latest
+  - mcr.microsoft.com/dotnet/sdk:latest
+  - mcr.microsoft.com/dotnet/runtime:8.0
+  - mcr.microsoft.com/dotnet/sdk:8.0
+  - mcr.microsoft.com/dotnet/runtime:9.0
+  - mcr.microsoft.com/dotnet/sdk:9.0
+tier: BASE
+public: true
+

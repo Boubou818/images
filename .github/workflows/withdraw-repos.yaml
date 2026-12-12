@@ -1,0 +1,38 @@
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+        description: If true, just log
+
+permissions: {}
+
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: chainguard-dev/setup-chainctl@bfe7503a12660737d9d66d02d2610a399d804316 # v0.6.0
+        with:
+          identity: 720909c9f5279097d847ad02a2f24ba8f59de36a/b6461e99e132298f
+      - run: |
+          while IFS= read -r repo; do
+            if [[ "${{ github.event.inputs.dry_run }}" == "false" ]]; then
+              chainctl image repo rm "$repo" || true
+            else
+              echo "DRY RUN: chainctl image repo rm $repo || true"
+            fi
+          done < <(grep -v '\#' withdrawn-repos.txt)

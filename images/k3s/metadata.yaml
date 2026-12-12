@@ -1,0 +1,17 @@
+name: k3s
+image: cgr.dev/chainguard/k3s
+endoflife: ""
+console_summary: ""
+short_description: Minimal image of [K3s](https://k3s.io/), a lightweight Kubernetes distribution
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://github.com/k3s-io/k3s
+keywords:
+  - application
+tier: APPLICATION
+aliases:
+  - rancher/k3s:latest
+public: true
+
+deployment:
+  # no supported charts found

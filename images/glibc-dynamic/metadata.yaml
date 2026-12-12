@@ -1,0 +1,11 @@
+name: glibc-dynamic
+image: cgr.dev/chainguard/glibc-dynamic
+endoflife: ""
+console_summary: ""
+short_description: Base image with just enough to run arbitrary glibc binaries.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://wolfi.dev
+keywords:
+  - base
+tier: BASE

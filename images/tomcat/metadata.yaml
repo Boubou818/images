@@ -1,0 +1,13 @@
+name: tomcat
+image: cgr.dev/chainguard/tomcat
+endoflife: ""
+console_summary: ""
+short_description: "[Tomcat](https://tomcat.apache.org/) is a free and open-source implementation of the Jakarta Servlet, Jakarta Expression Language, and WebSocket technologies."
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://github.com/apache/tomcat
+keywords:
+  - base
+tier: APPLICATION
+aliases:
+  - tomcat:latest

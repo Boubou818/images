@@ -1,0 +1,11 @@
+name: cosign
+image: cgr.dev/chainguard/cosign
+endoflife: ""
+console_summary: ""
+short_description: Minimalist Wolfi-based Cosign images for signing and verifying images using Sigstore.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://github.com/sigstore/cosign
+keywords:
+  - application
+tier: APPLICATION

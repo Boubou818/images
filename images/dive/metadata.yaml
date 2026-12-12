@@ -1,0 +1,20 @@
+name: dive
+resources:
+  cpu: 4
+  memory: 7Gi
+image: cgr.dev/ORGANIZATION/dive
+endoflife: ""
+console_summary: ""
+short_description: Minimal [dive](https://github.com/wagoodman/dive) container image.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://github.com/wagoodman/dive
+keywords:
+  - application
+tier: APPLICATION
+aliases:
+  - wagoodman/dive:latest
+
+deployment:
+  # no supported charts found
+skip_validation: true

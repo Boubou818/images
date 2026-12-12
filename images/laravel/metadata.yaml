@@ -1,0 +1,20 @@
+name: laravel
+resources:
+  cpu: 7
+  memory: 8Gi
+image: cgr.dev/ORGANIZATION/laravel
+endoflife: ""
+console_summary: ""
+short_description: Minimalist Wolfi-based Laravel images for developing, building, and running Laravel applications.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://www.laravel.com/
+keywords:
+  - base
+tier: BASE
+
+deployment:
+  # no supported charts found
+skip_validation: true
+labels:
+  runs-on: ubuntu-latest-8-cores

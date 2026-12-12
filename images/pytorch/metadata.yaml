@@ -1,0 +1,20 @@
+name: pytorch
+image: cgr.dev/chainguard/pytorch
+endoflife: ""
+console_summary: ""
+short_description: |
+  A minimal, [wolfi](https://github.com/wolfi-dev)-based image for pytorch, a Python package that provides two high-level features: Tensor computation with strong GPU acceleration and Deep neural networks built on a tape-based autograd system.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://www.pytorch.org/
+keywords:
+  - ai
+  - base
+  - featured
+tier: AI
+public: true
+aliases:
+  - pytorch/pytorch:latest
+# The pytorch build needs more disk and memory than the standard runner.
+labels:
+  runs-on: ubuntu-latest-16-cores

@@ -2,153 +2,192 @@
 # maven
 | | |
 | - | - |
-| **Status** | stable |
 | **OCI Reference** | `cgr.dev/chainguard/maven` |
-| **Variants/Tags** | ![](https://storage.googleapis.com/chainguard-images-build-outputs/summary/maven.svg) |
 
-*[Contact Chainguard](https://www.chainguard.dev/chainguard-images) for enterprise support, SLAs, and access to older tags.*
+
+* [View container image in the Chainguard Containers Directory](https://images.chainguard.dev/directory/image/maven/versions) for a full list of available tags.
+* [Contact Chainguard](https://www.chainguard.dev/contact?utm_source=readmes) for enterprise support, SLAs, and access to older tags.
 
 ---
 <!--monopod:end-->
 
-Minimal image with Maven build system.
+<!--overview:start-->
+# Chainguard Container for REPO_NAME
 
-- [Documentation](https://edu.chainguard.dev/chainguard/chainguard-images/reference/maven)
-- [Getting Started Guide](https://edu.chainguard.dev/chainguard/chainguard-images/reference/maven/overview/#use-maven)
-- [Provenance Information](https://edu.chainguard.dev/chainguard/chainguard-images/reference/maven/provenance_info/)
+Minimal image with the Maven build system.
 
-## Get It!
+Chainguard Containers are regularly-updated, secure-by-default container images.
+<!--overview:end-->
 
-The image is available on `cgr.dev`:
-
-```
-docker pull cgr.dev/chainguard/maven:latest
-```
-
-## Using Maven
-
-Chainguard Maven images come with different versions of OpenJDK, ensure you choose the correct image tag for your application needs.  In these examples we will use a Chainguard Maven image based on OpenJDK 17.
-
-Check the maven version
-```
-docker run --rm --platform=linux/amd64 cgr.dev/chainguard/maven:openjdk-17 --version
-```
-
-### Examples
-
-#### SpringBoot
-
-Visit https://start.spring.io
-
-Select the following options:
-
-1. __Project__: select `Maven Project`
-2. __Spring Boot__: latest GA version, e.g. `2.7.5`
-3. __Project Metadata__: populate your application details
-4. __Packaging__: select your packaging. For this demo, we'll use `jar`
-5. __Java__: select Java version, e.g. `17` that matches the OpenJDK image version we are building with
-6. __Dependencies__: choose your dependencies, e.g. `Spring Web`
-7. __Generate__: Hit that generate button!
-
-![Spring Initializr](docs/png/spring_initializr.png)
-
-
-Go to your downloaded zip file, unzip
-```sh
-mkdir ~/chainguard-sb
-cd chainguard-sb
-mv ~/Downloads/demo.zip .
-unzip demo.zip
-cd demo
-```
-
-You now have your generated Spring Boot application souce code.  Now let's build it.
-
-```sh
-docker run --platform=linux/amd64 --rm -v ${PWD}:/home/build cgr.dev/chainguard/maven:openjdk-17 clean install
-```
-
-Check to see your compiled `jar` file
-```sh
-find target -name "*.jar"
-```
-You should see...
-```
-target/demo-0.0.1-SNAPSHOT.jar
-```
-
-Let's run the application using the Chainguard OpenJDK JRE image.  _Note_ there's a few things happening here and this is just for test purposes, see section below for more real world scenarios.
-
-Choose the Chainguard OpenJDK JRE image tag that matches your application's Java version selected when generating your Spring Boot application above.
+<!--getting:start-->
+## Download this Container Image
+For those with access, this container image is available on `cgr.dev`:
 
 ```
-docker run --platform=linux/amd64 --rm -p 8080:8080 -v ${PWD}/target:/app/ cgr.dev/chainguard/jre:openjdk-17 -jar /app/demo-0.0.1-SNAPSHOT.jar
+docker pull cgr.dev/ORGANIZATION/REPO_NAME:latest
 ```
 
-Now visit the Spring Boot Application in your browser using the same port mapped in the docker command above.
+Be sure to replace the `ORGANIZATION` placeholder with the name used for your organization's private repository within the Chainguard Registry.
+<!--getting:end-->
 
-e.g http://localhost:8080/
+<!--body:start-->
+## Compatibility Notes
 
-![Spring Whitelabel](docs/png/spring_whitelabel.png)
+The Maven Chainguard image was built to work as a drop-in replacement for the official [Maven image on Docker Hub](https://hub.docker.com/_/maven). Like most of Chainguard's images, the Maven image does not operate as the root user and includes only the minimum packages needed to function.
 
-Note this is the expected Spring Whitelabel error page.
+Chainguard Maven images come with different versions of OpenJDK. This means you will need to ensure that you choose the correct image tag for your application needs.
 
+## Getting Started
 
-#### Multistage Dockerfile
+To illustrate how you can use Chainguard's Maven image, you will need a Java application for the Maven image to build. This overview will use a Spring Boot example application found in [this GitHub repository](https://github.com/chainguard-dev/learning-labs-java).
 
-The steps above are useful to test Chainguard images however, we can now create a multistage Dockerfile that will build a smaller image to run our demo application.
+Clone the repository to your local machine and navigate into the project directory:
 
-First create a `.dockerignore` file so we don't copy the generated maven `./target` folder from the steps above into the multistage docker build.  This helps avoid any permission errors during the build.
+```shell
+git clone https://github.com/chainguard-dev/learning-labs-java.git
+cd learning-labs-java/
+```
 
-```sh
-cat <<EOF >>.dockerignore 
-target/
+The example's Dockerfile uses the default Maven image from Docker Hub. Overwrite this file with the following command to instead use the Chainguard Maven Image: 
+
+```shell
+cat > Dockerfile <<EOF
+FROM cgr.dev/chainguard/maven
+
+WORKDIR /work
+
+COPY src/ src/
+COPY pom.xml pom.xml
+
+RUN mvn clean package
+RUN REPOSITORY=$(mvn help:evaluate -Dexpression=settings.localRepository -q -DforceStdout) && rm -rf ${REPOSITORY}
+
+WORKDIR /app
+
+RUN cp /work/target/java-demo-app-1.0.0.jar .
+
+ENTRYPOINT ["java", "-jar", "java-demo-app-1.0.0.jar"]
 EOF
 ```
 
-Next create the multistage `Dockerfile`
+Then build an image using this Dockerfile with the following command:
 
-```dockerfile
-cat <<EOF >>Dockerfile
-FROM cgr.dev/chainguard/maven:openjdk-17
+```shell
+docker build -t maven-app .
+```
 
-WORKDIR /home/build
+This command tags the image as `maven-app`. Run this image:
 
-COPY . ./
+```shell
+docker run --rm -p 8080:8080 maven-app
+```
 
-RUN mvn install
+The app should now be running and you can interact with it by accessing it at [`localhost:8080/hello`](http://localhost:8080/hello), either in your browser or with `curl`, as in the following example:
 
-FROM cgr.dev/chainguard/jre:openjdk-17
+```shell
+curl localhost:8080/hello
+```
+```
+Hello, World! I love Chainguard!
+```
 
-COPY --from=0 /home/build/target/demo-*.jar /app/demo.jar
+This shows that the application is working as expected. You can stop the container by pressing `CTRL + C` in the terminal where it's running.
 
-CMD ["-jar", "/app/demo.jar"]
+
+### Using Chainguard's Maven image in a multi-stage build
+‍
+The image built in the previous example still includes build tooling and source code that aren't needed in the production image. Using a multi-stage build can reduce the number of dependencies.
+
+To try this out, create a new Dockerfile named `Dockerfile.multi-stage`:
+
+```shell
+cat > Dockerfile.multi-stage <<EOF
+FROM cgr.dev/chainguard/maven AS builder
+
+WORKDIR /work
+
+COPY src/ src/
+COPY pom.xml pom.xml
+
+RUN mvn clean package
+RUN REPOSITORY=$(mvn help:evaluate -Dexpression=settings.localRepository -q -DforceStdout) && rm -rf ${REPOSITORY}
+
+FROM cgr.dev/chainguard/jre AS runner
+
+WORKDIR /app
+
+COPY --from=builder /work/target/java-demo-app-1.0.0.jar .
+
+ENTRYPOINT ["java", "-jar", "java-demo-app-1.0.0.jar"]
 EOF
 ```
 
-Build your application image
-```sh
-docker build --platform=linux/amd64 -t my-chainguard-springboot-app .
+Note that there are two `FROM` lines, the first one creates the `builder` image much as before and the second (named `runner`) copies the built JAR from the builder step into the smaller `cgr.dev/chainguard/jre` image. The result is a container image that only contains the JRE and the built application.
+
+Using this multi-stage Dockerfile, build a new image:
+
+```shell
+docker build -f Dockerfile.multi-stage -t maven-app-multi-stage .
 ```
 
-Now run your application
-```sh
-docker run --platform=linux/amd64 --rm -p 8080:8080 my-chainguard-springboot-app
-```
-Again visit the Spring Boot Whitelabel page in your browser
+This command tags the image as `maven-app-multi-stage`. Run this image:
 
-e.g. http://localhost:8080/
-
-![Spring Whitelabel](docs/png/spring_whitelabel.png)
-
-### What's inside?
-
-Now let's take a closer look at your newly built image.
-
-Check the size of your image, as this is based on Chainguard images it will only contain the Linux packages required to run your application.  The reduces the number of packages that can be affected by CVEs.
-
-```sh
-docker images | grep my-chainguard-springboot-app
+```shell
+docker run --rm -p 8080:8080 maven-app-multi-stage
 ```
 
-You can also check for vulnerabilities using your favorite scanner.
+Again, the application will be accessible at [localhost:8080/hello](http://localhost:8080/hello):
+
+```shell
+curl localhost:8080/hello
+```
+```
+Hello, World! I love Chainguard!
+```
+
+Once again, press `CTRL + C` to stop the running container.
+
+## Documentation and Resources
+
+* [Learning Lab: Chainguard's Java Container Image](https://www.youtube.com/watch?v=8v8xlFnRHfs)
+* [Chainguard Blog: Building minimal and low CVE images for Java](https://www.chainguard.dev/unchained/building-minimal-and-low-cve-images-for-java)
+* [Video: Building Minimal Images for Applications with Runtimes](https://edu.chainguard.dev/chainguard/chainguard-images/videos/minimal-runtime-images/)
+* [Video: How to Migrate a Java Application to Chainguard Images](https://edu.chainguard.dev/chainguard/chainguard-images/videos/java-images/)
+* [Vulnerability Comparison: maven](https://edu.chainguard.dev/chainguard/chainguard-images/vuln-comparison/maven/)
+* [Apache Maven Project Site](https://maven.apache.org/)
+<!--body:end-->
+
+## What are Chainguard Containers?
+
+Chainguard's free tier of Starter container images are built with [Wolfi](https://edu.chainguard.dev/open-source/wolfi/overview?utm_source=readmes), our minimal Linux _[undistro](https://edu.chainguard.dev/open-source/wolfi/overview/#why-undistro)_.
+
+All other Chainguard Containers are built with [Chainguard OS](https://edu.chainguard.dev/chainguard/chainguard-os/overview/?utm_source=readmes), Chainguard's minimal Linux operating system designed to produce container images that meet the requirements of a more secure software supply chain.
+
+The main features of Chainguard Containers include:
+
+* Minimal design, without unnecessary software bloat
+* Daily builds to ensure container images are up-to-date with available security patches
+* [High quality build-time SBOMs](https://edu.chainguard.dev/chainguard/chainguard-images/working-with-images/retrieve-image-sboms/?utm_source=readmes) attesting to the provenance of all artifacts within the image
+* [Verifiable signatures](https://edu.chainguard.dev/chainguard/chainguard-images/working-with-images/retrieve-image-sboms/) provided by [Sigstore](https://edu.chainguard.dev/open-source/sigstore/cosign/an-introduction-to-cosign/?utm_source=readmes)
+* Reproducible builds with Cosign and apko ([read more about reproducibility](https://www.chainguard.dev/unchained/reproducing-chainguards-reproducible-image-builds?utm_source=readmes))
+
+For cases where you need container images with shells and package managers to build or debug, most Chainguard Containers come paired with [a *development*, or `-dev`, variant](https://edu.chainguard.dev/chainguard/chainguard-images/about/differences-development-production/).
+
+In all other cases, including Chainguard Containers tagged as `:latest` or with a specific version number, the container images include only an open-source application and its runtime dependencies. These minimal container images typically do not contain a shell or package manager.
+
+Although the `-dev` container image variants have similar security features as their more minimal versions, they include additional software that is typically not necessary in production environments. We recommend using multi-stage builds to copy artifacts from the `-dev` variant into a more minimal production image.
+
+## Need additional packages?
+
+To improve security, Chainguard Containers include only essential dependencies. Need more packages? Chainguard customers can use [Custom Assembly](https://edu.chainguard.dev/chainguard/chainguard-images/features/ca-docs/custom-assembly/) to add packages, either through the Console, `chainctl`, or API.
+
+To use Custom Assembly in the Chainguard Console: navigate to the image you'd like to customize in [your Organization's list of images](https://console.chainguard.dev/images/organization), and click on the **Customize image** button at the top of the page.
+
+## Learn More
+
+Refer to our Chainguard Containers documentation on [Chainguard Academy](https://edu.chainguard.dev/?utm_source=readmes). Chainguard also offers [VMs](https://www.chainguard.dev/vms?utm_source=readmes) and [Libraries](https://www.chainguard.dev/libraries?utm_source=readmes) — [contact us](https://www.chainguard.dev/contact?utm_source=readmes) for access.
+ 
+
+## Trademarks
+
+_This software listing is packaged by Chainguard. The trademarks set forth in this offering are owned by their respective companies, and use of them does not imply any affiliation, sponsorship, or endorsement by such companies._

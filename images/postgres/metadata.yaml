@@ -1,0 +1,15 @@
+name: postgres
+image: cgr.dev/chainguard/postgres
+endoflife: ""
+console_summary: ""
+short_description: Minimal image for PostgreSQL, an advanced object-relational database management system.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://www.postgresql.org/
+keywords:
+  - application
+  - ai
+  - featured
+tier: APPLICATION
+aliases:
+  - postgres:latest

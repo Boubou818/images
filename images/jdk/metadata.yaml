@@ -1,0 +1,15 @@
+name: jdk
+image: cgr.dev/chainguard/jdk
+has_vms: true
+endoflife: ""
+console_summary: ""
+short_description: Minimal Wolfi-based Java JDK image using [OpenJDK](https://openjdk.org/projects/jdk/).  Used for compiling Java applications.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://github.com/openjdk/jdk
+keywords:
+  - base
+  - featured
+tier: BASE
+aliases:
+  - openjdk:latest

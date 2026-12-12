@@ -1,9 +1,0 @@
-versions:
-  - apko:
-      extractTagsFrom:
-        package: nodejs-18
-      config: configs/latest.apko.yaml
-  - apko:
-      config: configs/19.apko.yaml
-      extractTagsFrom:
-        package: nodejs-19

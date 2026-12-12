@@ -1,0 +1,21 @@
+name: helm
+resources:
+  cpu: 6
+  memory: 6Gi
+image: cgr.dev/ORGANIZATION/helm
+endoflife: ""
+console_summary: ""
+short_description: Minimal image with [helm](https://helm.sh) binary.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://github.com/helm/helm
+keywords:
+  - application
+tier: APPLICATION
+aliases:
+  - alpine/helm:latest
+  - quay.io/coreos/helm:latest
+
+deployment:
+  # no supported charts found
+skip_validation: true

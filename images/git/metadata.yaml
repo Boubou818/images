@@ -1,0 +1,14 @@
+name: git
+image: cgr.dev/chainguard/git
+endoflife: ""
+console_summary: ""
+short_description: A minimal Git image.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://git-scm.com/
+keywords:
+  - application
+tier: APPLICATION
+aliases:
+  - bitnami/git:latest
+  - alpine/git:latest

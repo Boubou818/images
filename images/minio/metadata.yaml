@@ -1,0 +1,17 @@
+name: minio
+image: cgr.dev/chainguard/minio
+endoflife: ""
+console_summary: ""
+short_description: Minimal image with Minio.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://github.com/minio/minio
+keywords:
+  - application
+aliases:
+  - minio/minio:latest
+tier: APPLICATION
+public: true
+
+deployment:
+  # no supported charts found

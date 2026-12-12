@@ -1,0 +1,14 @@
+name: gcc-glibc
+image: cgr.dev/chainguard/gcc-glibc
+endoflife: ""
+console_summary: ""
+short_description: Minimal GCC (GNU Compiler Collection) image for building C applications compatible with glibc.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://wolfi.dev
+keywords:
+  - application
+  - base
+tier: APPLICATION
+aliases:
+  - gcc:latest

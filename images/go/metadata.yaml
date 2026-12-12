@@ -1,0 +1,17 @@
+name: go
+image: cgr.dev/chainguard/go
+endoflife: ""
+console_summary: ""
+short_description: Container image for building Go applications.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://go.dev/
+keywords:
+  - base
+  - featured
+public: true
+tier: BASE
+aliases:
+  - golang:latest
+  - golang:alpine
+

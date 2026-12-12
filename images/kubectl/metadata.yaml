@@ -1,0 +1,13 @@
+name: kubectl
+image: cgr.dev/chainguard/kubectl
+endoflife: ""
+console_summary: ""
+short_description: Minimal image with kubectl binary.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://kubernetes.io/docs/reference/kubectl/
+keywords:
+  - application
+tier: APPLICATION
+aliases:
+  - bitnami/kubectl:latest

@@ -1,0 +1,17 @@
+name: node
+image: cgr.dev/chainguard/node
+endoflife: ""
+console_summary: ""
+short_description: Minimal container image for running NodeJS apps
+compatibility_notes: |
+  The image specifies a default non-root `node` user (UID 65532), and a working directory at `/app`, owned by that `node` user, and accessible to all users.
+readme_file: README.md
+upstream_url: https://nodejs.org/
+keywords:
+  - base
+  - featured
+public: true
+tier: BASE
+aliases:
+  - bitnami/node:latest
+  - node:latest

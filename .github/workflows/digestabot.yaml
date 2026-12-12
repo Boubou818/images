@@ -1,0 +1,39 @@
+name: Image digest update
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * *"
+
+permissions: {}
+
+jobs:
+  image-update:
+    name: Image digest update
+    runs-on: ubuntu-latest
+    if: github.repository == 'chainguard-images/images'
+
+    permissions:
+      contents: read # To clone the repo
+      id-token: write # To gitsign and federate
+
+    steps:
+    - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      with:
+        egress-policy: audit
+
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - uses: octo-sts/action@f603d3be9d8dd9871a265776e625a27b00effe05 # v1.1.1
+      id: octo-sts
+      with:
+        scope: ${{ github.repository }}
+        identity: digestabot
+
+    - uses: chainguard-dev/digestabot@d59cd9eb405aa2cc96fe1f91cd7244600cb601e5 # v1.3.4
+      with:
+        token: ${{ steps.octo-sts.outputs.token }}
+        working-dir: .github
+        signoff: true
+        author: octo-sts[bot] <157150467+octo-sts[bot]@users.noreply.github.com>
+        committer: octo-sts[bot] <157150467+octo-sts[bot]@users.noreply.github.com>

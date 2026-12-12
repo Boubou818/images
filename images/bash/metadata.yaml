@@ -1,0 +1,13 @@
+name: bash
+image: cgr.dev/chainguard/bash
+endoflife: ""
+console_summary: ""
+short_description: Container image with only Bash and libc. Suitable for running any small scripts or binaries that need Bash instead of the BusyBox shell.
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://www.gnu.org/software/bash/
+keywords:
+  - application
+tier: APPLICATION
+aliases:
+  - bash:latest

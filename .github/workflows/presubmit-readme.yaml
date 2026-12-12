@@ -1,10 +1,40 @@
 on:
   pull_request:
+
+permissions: {}
+
 jobs:
   presubmit-readme:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
     steps:
-    - uses: actions/checkout@24cb9080177205b6e8c946b17badbe402adc938f # v3.4.0
-    - uses: ./.github/actions/verify-readme
-      with:
-        gcsBucketName: chainguard-images-build-outputs
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - id: changed
+        uses: chainguard-actions/tj-actions-changed-files@42a2b04baae2d5e39d2429299f622b7f01f8420d # v47.0.6
+        with:
+          files_yaml: |
+            automated:
+              - ./images/**
+              - ./tflib/**
+              - ./.terraform.lock.hcl
+              - ./Makefile
+              - ./main.tf
+              - ./generated.tf
+              - ./go.mod
+              - ./go.sum
+              - ./withdrawn-images.txt
+              - ./withdrawn-repos.txt
+              - ./reinstated-images.txt
+
+      - if: ${{ steps.changed.outputs.automated == 'true' }}
+        run: |
+          echo "You have made changes to files that are managed by automation."
+          exit 1

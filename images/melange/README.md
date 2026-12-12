@@ -2,29 +2,39 @@
 # melange
 | | |
 | - | - |
-| **Status** | stable |
 | **OCI Reference** | `cgr.dev/chainguard/melange` |
-| **Variants/Tags** | ![](https://storage.googleapis.com/chainguard-images-build-outputs/summary/melange.svg) |
 
-*[Contact Chainguard](https://www.chainguard.dev/chainguard-images) for enterprise support, SLAs, and access to older tags.*
+
+* [View container image in the Chainguard Containers Directory](https://images.chainguard.dev/directory/image/melange/versions) for a full list of available tags.
+* [Contact Chainguard](https://www.chainguard.dev/contact?utm_source=readmes) for enterprise support, SLAs, and access to older tags.
 
 ---
 <!--monopod:end-->
 
+<!--overview:start-->
+# Chainguard Container for REPO_NAME
+
 Container image for running [melange](https://github.com/chainguard-dev/melange) workflows to build APK packages.
 
-## Get It!
+Chainguard Containers are regularly-updated, secure-by-default container images.
+<!--overview:end-->
 
-The image is available on `cgr.dev`:
-
-```
-docker pull cgr.dev/chainguard/melange:latest
-```
-
-To build the melange workflow in [examples](examples/gnu-hello.yaml):
+<!--getting:start-->
+## Download this Container Image
+For those with access, this container image is available on `cgr.dev`:
 
 ```
-docker run --privileged -v "$PWD":/work cgr.dev/chainguard/melange build /work/examples/gnu-hello.yaml
+docker pull cgr.dev/ORGANIZATION/REPO_NAME:latest
+```
+
+Be sure to replace the `ORGANIZATION` placeholder with the name used for your organization's private repository within the Chainguard Registry.
+<!--getting:end-->
+
+<!--body:start-->
+To build the melange workflow in [examples](https://github.com/chainguard-dev/melange/blob/main/examples/minimal.yaml):
+
+```
+docker run --privileged -v "$PWD":/work cgr.dev/chainguard/melange build /work/tests/minimal.yaml
 ```
 
 Output will be in the `packages` directory.
@@ -32,13 +42,13 @@ Output will be in the `packages` directory.
 To build the melange package for the host architecture:
 
 ```
-docker run --privileged -v "$PWD":/work cgr.dev/chainguard/melange build --empty-workspace --arch $(uname -m) /work/melange.yaml
+docker run --privileged -v "$PWD":/work cgr.dev/chainguard/melange build --empty-workspace --arch $(uname -m) /work/tests/minimal.yaml
 ```
 
-To get a shell, you can change the entrypoint:
+To get a shell, you can use the `-dev` variant, and change the entrypoint:
 
 ```
-docker run --privileged -v "$PWD":/work -it --entrypoint /bin/sh cgr.dev/chainguard/melange
+docker run --privileged -v "$PWD":/work -it --entrypoint /bin/sh cgr.dev/chainguard/melange:latest-dev
 
 / # melange version
 ...
@@ -46,3 +56,39 @@ docker run --privileged -v "$PWD":/work -it --entrypoint /bin/sh cgr.dev/chaingu
 Note that melange uses bubblewrap internally, which requires various Linux capabilities, hence the
 use of `--privileged`. Because of this requirement, we recommend this image is used only for local
 development and testing.
+<!--body:end-->
+
+## What are Chainguard Containers?
+
+Chainguard's free tier of Starter container images are built with [Wolfi](https://edu.chainguard.dev/open-source/wolfi/overview?utm_source=readmes), our minimal Linux _[undistro](https://edu.chainguard.dev/open-source/wolfi/overview/#why-undistro)_.
+
+All other Chainguard Containers are built with [Chainguard OS](https://edu.chainguard.dev/chainguard/chainguard-os/overview/?utm_source=readmes), Chainguard's minimal Linux operating system designed to produce container images that meet the requirements of a more secure software supply chain.
+
+The main features of Chainguard Containers include:
+
+* Minimal design, without unnecessary software bloat
+* Daily builds to ensure container images are up-to-date with available security patches
+* [High quality build-time SBOMs](https://edu.chainguard.dev/chainguard/chainguard-images/working-with-images/retrieve-image-sboms/?utm_source=readmes) attesting to the provenance of all artifacts within the image
+* [Verifiable signatures](https://edu.chainguard.dev/chainguard/chainguard-images/working-with-images/retrieve-image-sboms/) provided by [Sigstore](https://edu.chainguard.dev/open-source/sigstore/cosign/an-introduction-to-cosign/?utm_source=readmes)
+* Reproducible builds with Cosign and apko ([read more about reproducibility](https://www.chainguard.dev/unchained/reproducing-chainguards-reproducible-image-builds?utm_source=readmes))
+
+For cases where you need container images with shells and package managers to build or debug, most Chainguard Containers come paired with [a *development*, or `-dev`, variant](https://edu.chainguard.dev/chainguard/chainguard-images/about/differences-development-production/).
+
+In all other cases, including Chainguard Containers tagged as `:latest` or with a specific version number, the container images include only an open-source application and its runtime dependencies. These minimal container images typically do not contain a shell or package manager.
+
+Although the `-dev` container image variants have similar security features as their more minimal versions, they include additional software that is typically not necessary in production environments. We recommend using multi-stage builds to copy artifacts from the `-dev` variant into a more minimal production image.
+
+## Need additional packages?
+
+To improve security, Chainguard Containers include only essential dependencies. Need more packages? Chainguard customers can use [Custom Assembly](https://edu.chainguard.dev/chainguard/chainguard-images/features/ca-docs/custom-assembly/) to add packages, either through the Console, `chainctl`, or API.
+
+To use Custom Assembly in the Chainguard Console: navigate to the image you'd like to customize in [your Organization's list of images](https://console.chainguard.dev/images/organization), and click on the **Customize image** button at the top of the page.
+
+## Learn More
+
+Refer to our Chainguard Containers documentation on [Chainguard Academy](https://edu.chainguard.dev/?utm_source=readmes). Chainguard also offers [VMs](https://www.chainguard.dev/vms?utm_source=readmes) and [Libraries](https://www.chainguard.dev/libraries?utm_source=readmes) — [contact us](https://www.chainguard.dev/contact?utm_source=readmes) for access.
+ 
+
+## Trademarks
+
+_This software listing is packaged by Chainguard. The trademarks set forth in this offering are owned by their respective companies, and use of them does not imply any affiliation, sponsorship, or endorsement by such companies._

@@ -1,0 +1,14 @@
+name: mongodb
+image: cgr.dev/chainguard/mongodb
+endoflife: ""
+console_summary: ""
+short_description: "[MongoDB](https://www.mongodb.com/) is a document-oriented database management system. MongoDB is a popular example of a NoSQL database, and stores data in JSON-like documents."
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: https://github.com/mongodb/mongo
+keywords:
+  - application
+  - ai
+tier: APPLICATION
+aliases:
+  - mongo:latest

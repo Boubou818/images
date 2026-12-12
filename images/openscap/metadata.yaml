@@ -1,0 +1,11 @@
+name: openscap
+image: cgr.dev/chainguard/openscap
+endoflife: ""
+console_summary: ""
+short_description: "NIST Certified SCAP 1.2 toolkit"
+compatibility_notes: ""
+readme_file: README.md
+upstream_url: "https://github.com/OpenSCAP/openscap"
+keywords: []
+public: true
+tier: APPLICATION
